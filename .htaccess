@@ -1,0 +1,34 @@
+# Configuração para HostGator com Passenger/WSGI
+# IMPORTANTE: Você precisará ajustar os caminhos abaixo após configurar Python no cPanel
+
+# Habilitar Passenger
+PassengerEnabled On
+
+# Caminho raiz da aplicação (AJUSTE: substitua /home/USUARIO/public_html pelo seu caminho real)
+PassengerAppRoot /home/USUARIO/public_html
+
+# Caminho do Python (AJUSTE: encontre este caminho no cPanel → Select Python App)
+PassengerPython /usr/bin/python3
+
+# Tipo de aplicação
+PassengerAppType wsgi
+
+# Arquivo de inicialização
+PassengerStartupFile passenger_wsgi.py
+
+# Forçar HTTPS (descomente depois de configurar SSL)
+# RewriteEngine On
+# RewriteCond %{HTTPS} off
+# RewriteRule ^(.*)$ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
+
+# Proteger arquivos sensíveis (opcional)
+<FilesMatch "^\.">
+    Order allow,deny
+    Deny from all
+</FilesMatch>
+
+<FilesMatch "(^#.*#|\.(bak|conf|dist|fla|in[ci]|log|orig|psd|sh|sql|sw[op])|~)$">
+    Order allow,deny
+    Deny from all
+</FilesMatch>
+
